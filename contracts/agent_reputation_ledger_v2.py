@@ -1,4 +1,4 @@
-# { "Depends": "py-genlayer:1jb45aa8ynh2a9c9xn3b7qqh8sm5q93hwfp7jqmwsfhh8jpz09h6" }
+# { "Depends": "py-genlayer:5jycge4q8k23462jtb0b9fyey1s9qz928sz2nbrd9mg4sxqg2qng" }
 
 # Agent Reputation Ledger v3 — Single-Flow Multi-Dimensional Verification
 #
@@ -33,7 +33,14 @@
 import json
 from dataclasses import dataclass
 from datetime import datetime, timezone
-from genlayer import *
+
+# Explicit imports: Studio Next loads the 2.x runner, which rejects both the
+# star-import form and the `gl.Contract` base class. Local tests still use the
+# 1.x runner and pass with the original form.
+import genlayer as gl
+from genlayer import u256
+from genlayer.storage import TreeMap
+from genlayer.storage import allow as allow_storage
 
 # ---------------------------------------------------------------------------
 # Configuration
@@ -112,7 +119,7 @@ class Job:
 # Contract
 # ---------------------------------------------------------------------------
 
-class AgentReputationLedger(gl.Contract):
+class AgentReputationLedger(gl.contract.Contract):
     jobs: TreeMap[str, Job]
     agents: TreeMap[str, AgentRecord]
     used_repos: TreeMap[str, str]  # repo_url + commit_hash -> "used"
